@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ Sơ Pháp Lý – Zack Hemsey vs. Noo Phước Thịnh</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#E09F3E;
+    --auburn:#9E2A2B;
+    --slate:#335C67;
+    --vanilla:#FFF3B0;
+    --paper:#fff8cc;
+    --ink:#254952;
+    --muted:#5f7479;
+    --line:rgba(51,92,103,.24);
+    --card:rgba(255,255,255,.42);
+    --shadow:0 18px 45px rgba(51,92,103,.13);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',sans-serif;
+    background:
+      linear-gradient(90deg,rgba(51,92,103,.055) 1px,transparent 1px),
+      linear-gradient(rgba(51,92,103,.055) 1px,transparent 1px),
+      radial-gradient(circle at 8% 10%,rgba(224,159,62,.25),transparent 28%),
+      radial-gradient(circle at 92% 18%,rgba(158,42,43,.17),transparent 26%),
+      var(--vanilla);
+    background-size:38px 38px,38px 38px,auto,auto,auto;
+    color:var(--ink);
+    line-height:1.75;
+    font-weight:400;
+  }
+  .container{max-width:1120px;margin:auto;padding:0 1.5rem}
+  header{
+    min-height:82vh;
+    display:flex;
+    align-items:center;
+    padding:2rem 0 4rem;
+    position:relative;
+    overflow:hidden;
+    border-bottom:3px solid var(--slate);
+  }
+  header::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:34%;
+    background:var(--yellow);opacity:.92;z-index:-1;
+  }
+  header::after{
+    content:"";position:absolute;right:-110px;top:70px;width:390px;height:390px;
+    background:var(--auburn);border-radius:50%;opacity:.12;z-index:-1;
+  }
+  .eyebrow,.section-label{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--auburn);font-weight:800;margin-bottom:1rem;
+  }
+  h1{
+    font-family:'Roboto Slab',serif;
+    font-size:clamp(2.5rem,7vw,5.7rem);
+    line-height:1.02;
+    max-width:900px;
+    margin-bottom:1.2rem;
+    color:var(--slate);
+    letter-spacing:-.04em;
+  }
+  .versus{color:var(--auburn);font-style:normal}
+  .sub{font-size:1.06rem;color:#365f68;max-width:760px;margin-bottom:2rem;font-weight:500}
+  header .container::after{
+    content:"";display:block;width:min(580px,100%);height:48px;border-radius:999px;
+    background:linear-gradient(90deg,var(--yellow) 0 25%,var(--auburn) 25% 50%,var(--slate) 50% 75%,var(--vanilla) 75%);
+    border:2px solid var(--slate);box-shadow:10px 10px 0 rgba(51,92,103,.16);
+  }
+  a{color:var(--auburn)}
+  .intro-strip{background:var(--slate);padding:2.1rem 0;border-bottom:3px solid var(--auburn)}
+  .intro-strip p{max-width:900px;color:var(--vanilla);font-size:1.03rem}
+  section{padding:4rem 0;border-bottom:1px solid var(--line)}
+  section:nth-of-type(even){background:rgba(255,255,255,.18)}
+  h2{
+    font-family:'Roboto Slab',serif;
+    font-size:clamp(1.8rem,4vw,3rem);
+    line-height:1.15;
+    margin-bottom:1.2rem;
+    color:var(--slate);
+    letter-spacing:-.025em;
+  }
+  h3{font-size:1.08rem;color:var(--auburn);margin-bottom:.7rem;font-weight:800}
+  p{color:var(--ink);margin-bottom:1rem}
+  ul{padding-left:1.15rem} li{margin-bottom:.48rem;color:var(--ink)}
+  strong{color:var(--auburn)}
+  .parties-grid,.measures-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem;margin-top:1.8rem}
+  .party-card,.arg-block,.qa-block,.measure-card,.right-box{
+    background:var(--card);border:2px solid var(--slate);border-radius:18px;
+    padding:1.45rem;box-shadow:9px 9px 0 rgba(51,92,103,.14);
+  }
+  .party-card{border-top:10px solid var(--yellow)}
+  .party-card.b{border-top-color:var(--auburn)}
+  .party-card.c{border-top-color:var(--slate)}
+  .party-tag,.arg-who{
+    display:inline-block;font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:900;color:var(--vanilla);background:var(--auburn);
+    padding:.35rem .68rem;border-radius:999px;margin-bottom:.8rem;
+  }
+  .party-card.b .party-tag{background:var(--slate)}
+  .party-card.c .party-tag{background:var(--yellow);color:var(--slate)}
+  .party-name{font-weight:900;color:var(--slate);font-size:1.08rem}
+  .rights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:1.7rem}
+  .right-box{background:rgba(224,159,62,.18);border-left:10px solid var(--yellow)}
+  .arg-who.nguyen{background:var(--auburn)}
+  .arg-who.bi{background:var(--slate)}
+  .verdict-banner{
+    margin:3rem 0;background:var(--auburn);color:var(--vanilla);
+    padding:3.2rem 0;border-top:8px solid var(--yellow);border-bottom:8px solid var(--slate);
+  }
+  .verdict-banner .container{display:flex;gap:1.5rem;align-items:flex-start}
+  .verdict-icon{font-size:3rem}
+  .verdict-text h2,.verdict-text p,.verdict-text li,.verdict-text strong{color:var(--vanilla)}
+  .lessons-list{margin-top:1.5rem}
+  .lesson-item{display:grid;grid-template-columns:4rem 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+  .lesson-num{font-family:'Roboto Slab',serif;font-size:2.25rem;font-weight:900;color:var(--yellow);line-height:1;text-shadow:2px 2px 0 var(--slate)}
+  section[style]{background:var(--paper)!important;border-bottom:none!important}
+  footer{padding:1.6rem;text-align:center;background:var(--slate);border-top:8px solid var(--yellow)}
+  footer p{font-size:.82rem;color:var(--vanilla);margin:0}
+  @media(max-width:700px){
+    header{min-height:72vh}header::before{width:42%}.rights-grid{grid-template-columns:1fr}
+    .verdict-banner .container{flex-direction:column}.lesson-item{grid-template-columns:1fr}.container{padding:0 1rem}
+  }
+
+
+  /* ===== Hiệu ứng retro thêm vào ===== */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.16;
+    mix-blend-mode:multiply;
+    background-image:
+      radial-gradient(rgba(51,92,103,.18) .7px, transparent .7px),
+      linear-gradient(120deg, rgba(255,255,255,.25), transparent 35%, rgba(158,42,43,.08));
+    background-size:4px 4px, 100% 100%;
+    z-index:9999;
+  }
+  header::before{animation:slowSlide 9s ease-in-out infinite alternate}
+  header::after{animation:floatBlob 7s ease-in-out infinite alternate}
+  h1{animation:heroIn .85s ease both}
+  .sub,.eyebrow,header .container > div{animation:fadeUp .9s ease both}
+  .sub{animation-delay:.1s} header .container > div{animation-delay:.2s}
+  header .container::after{animation:colorBar 5s ease-in-out infinite alternate}
+
+  h2{position:relative;display:inline-block}
+  h2::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-.38rem;
+    width:0;
+    height:5px;
+    background:var(--yellow);
+    border-radius:999px;
+    transition:width .7s ease;
+  }
+  section.show h2::after{width:72%}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .75s ease, transform .75s ease;
+  }
+  .reveal.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .party-card,.arg-block,.qa-block,.measure-card,.right-box,.lesson-item{
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .party-card:hover,.arg-block:hover,.qa-block:hover,.measure-card:hover,.right-box:hover{
+    transform:translate(-3px,-6px);
+    border-color:var(--auburn);
+    box-shadow:14px 14px 0 rgba(158,42,43,.18);
+    background:rgba(255,255,255,.58);
+  }
+  .lesson-item:hover .lesson-num{
+    color:var(--auburn);
+    transform:translateX(4px) rotate(-2deg);
+  }
+  .lesson-num{transition:transform .25s ease,color .25s ease}
+
+  a[href^="#"]{
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  }
+  a[href^="#"]:hover{
+    transform:translate(-2px,-4px);
+    box-shadow:9px 9px 0 rgba(51,92,103,.23)!important;
+  }
+
+  .verdict-banner{
+    animation:verdictPulse 4s ease-in-out infinite;
+  }
+  .verdict-icon{
+    transition:transform .25s ease;
+  }
+  .verdict-banner:hover .verdict-icon{
+    transform:scale(1.12) rotate(-4deg);
+  }
+
+  @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slowSlide{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+  @keyframes floatBlob{from{transform:translateY(0) scale(1)}to{transform:translateY(24px) scale(1.06)}}
+  @keyframes colorBar{from{filter:saturate(1)}to{filter:saturate(1.25) brightness(1.04)}}
+  @keyframes verdictPulse{0%,100%{box-shadow:0 0 0 rgba(224,159,62,0)}50%{box-shadow:0 0 0 8px rgba(224,159,62,.12)}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+
+
+  /* ===== FIX LỖI RỚT / CẮT CHỮ TIÊU ĐỀ ===== */
+  header .container{
+    width:100%;
+    overflow:visible!important;
+  }
+  h1.safe-title,
+  h1.typewriter,
+  h1{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:baseline!important;
+    gap:.08em .28em!important;
+    width:100%!important;
+    max-width:1120px!important;
+    overflow:visible!important;
+    white-space:normal!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+    hyphens:none!important;
+    border-right:0!important;
+    padding:.08em 0 .12em!important;
+    font-size:clamp(2.15rem,4.25vw,4.45rem)!important;
+    line-height:1.2!important;
+    letter-spacing:-.035em!important;
+    animation:titleSafeIn .65s ease both!important;
+  }
+  .safe-title .title-name{
+    display:inline-block!important;
+    white-space:nowrap!important;
+  }
+  .safe-title .versus{
+    display:inline-block!important;
+    white-space:nowrap!important;
+    color:var(--auburn)!important;
+  }
+  h1.safe-title::after{
+    content:"";
+    display:inline-block;
+    width:5px;
+    height:.78em;
+    margin-left:.08em;
+    background:var(--auburn);
+    vertical-align:-.06em;
+    animation:caretBlink .75s step-end infinite;
+  }
+  @media(max-width:920px){
+    h1.safe-title,
+    h1.typewriter,
+    h1{
+      font-size:clamp(2rem,7.2vw,4rem)!important;
+      gap:.02em .22em!important;
+    }
+  }
+  @media(max-width:560px){
+    h1.safe-title,
+    h1.typewriter,
+    h1{
+      display:block!important;
+      font-size:clamp(2rem,10.8vw,3.15rem)!important;
+      line-height:1.16!important;
+    }
+    .safe-title .title-name,
+    .safe-title .versus{
+      white-space:normal!important;
+    }
+  }
+
+
+
+  /* ===== Phần nguồn trích dẫn ===== */
+  .sources-section{
+    background:var(--vanilla)!important;
+    border-top:8px solid var(--yellow);
+    border-bottom:3px solid var(--slate);
+  }
+  .sources-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.2rem;
+    margin-top:1.8rem;
+  }
+  .source-box{
+    background:rgba(255,255,255,.48);
+    border:2px solid var(--slate);
+    border-radius:18px;
+    padding:1.45rem;
+    box-shadow:9px 9px 0 rgba(51,92,103,.14);
+  }
+  .source-box h3{
+    color:var(--auburn);
+    margin-bottom:.9rem;
+  }
+  .source-box ol{
+    padding-left:1.25rem;
+  }
+  .source-box li{
+    margin-bottom:.65rem;
+  }
+  .source-box a{
+    color:var(--slate);
+    font-weight:800;
+    text-decoration-thickness:2px;
+    text-underline-offset:4px;
+  }
+  .source-box a:hover{
+    color:var(--auburn);
+  }
+
+
+
+  /* ===== Fix gạch chân tiêu đề: không chạm chữ + dài bằng tiêu đề ===== */
+  h2{
+    display:inline-block!important;
+    position:relative!important;
+    padding-bottom:.42rem!important;
+    margin-bottom:1.65rem!important;
+    line-height:1.18!important;
+  }
+  h2::after{
+    content:""!important;
+    position:absolute!important;
+    left:0!important;
+    bottom:0!important;
+    width:0!important;
+    height:4px!important;
+    background:var(--yellow)!important;
+    border-radius:999px!important;
+    transition:width .7s ease!important;
+  }
+  section.show h2::after,
+  .verdict-banner.show h2::after,
+  .intro-strip.show h2::after{
+    width:100%!important;
+  }
+  @media(max-width:560px){
+    h2{
+      padding-bottom:.35rem!important;
+      margin-bottom:1.35rem!important;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── MASTHEAD ── -->
+<header>
+  <div class="container">
+    <p class="eyebrow">Tranh chấp bản quyền âm nhạc &nbsp;·&nbsp; Pháp luật sở hữu trí tuệ</p>
+    <h1 class="safe-title" aria-label="Zack Hemsey vs. Noo Phước Thịnh">
+      <span class="title-name">Zack Hemsey</span>
+      <span class="versus">vs.</span>
+      <span class="title-name">Noo Phước Thịnh</span>
+    </h1>
+    <p class="sub">Phân tích toàn diện vụ kiện bản quyền bản ghi âm "The Way" trong MV ca nhạc Việt Nam</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;">
+      <a href="#tom-tat" style="text-decoration:none;color:#FFF3B0;background:#9E2A2B;padding:.85rem 1.15rem;border-radius:999px;font-weight:800;border:2px solid #335C67;box-shadow:5px 5px 0 rgba(51,92,103,.22);">Xem tóm tắt</a>
+      <a href="#bai-hoc" style="text-decoration:none;color:#335C67;border:2px solid #335C67;background:#FFF3B0;padding:.85rem 1.15rem;border-radius:999px;font-weight:800;box-shadow:5px 5px 0 rgba(51,92,103,.14);">Bài học chính</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── TÓM TẮT SỰ VIỆC ── -->
+<div class="intro-strip reveal" id="tom-tat">
+  <div class="container">
+    <p>Vụ tranh chấp bắt nguồn từ việc MV <em>"Chạm khẽ tim anh một chút thôi"</em> sử dụng một phần bản ghi âm <em>"The Way"</em> của nhạc sĩ người Mỹ Zack Hemsey mà chưa có sự cho phép của chủ sở hữu quyền đối với bản ghi âm. Phía nhạc sĩ đã gửi yêu cầu gỡ bỏ MV và tiến hành khởi kiện tại Việt Nam, yêu cầu chấm dứt hành vi vi phạm, xin lỗi công khai và bồi thường thiệt hại.</p>
+  </div>
+</div>
+
+<!-- ── DIỄN BIẾN CÁC BÊN ── -->
+<section class="reveal">
+  <div class="container">
+    <p class="section-label">Diễn biến</p>
+    <h2>Lập trường của các bên</h2>
+    <div class="parties-grid">
+
+      <div class="party-card">
+        <span class="party-tag">Nguyên đơn · Bên A</span>
+        <p class="party-name">Nhạc sĩ Zack Hemsey</p>
+        <ul>
+          <li>Phát hành album <em>"The Way"</em> (2011) gồm 10 tác phẩm, đã đăng ký bảo hộ tại Mỹ và nhiều quốc gia.</li>
+          <li>Phát hiện tháng 10/2017, MV của Noo Phước Thịnh sử dụng bản ghi âm <em>"The Way"</em> làm nhạc nền phân cảnh tai nạn xe hơi mà không xin phép.</li>
+          <li>Yêu cầu: gỡ MV, xin lỗi công khai, bồi thường <strong>850 triệu đồng</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="party-card b">
+        <span class="party-tag">Bị đơn · Bên B</span>
+        <p class="party-name">Ca sĩ Noo Phước Thịnh</p>
+        <ul>
+          <li>Được ông Lê Tuấn Khanh mời tham gia tháng 7/2017 với vai trò ca sĩ và diễn viên.</li>
+          <li>Khẳng định không phải chủ sở hữu MV, không kiểm soát việc sử dụng bản ghi âm.</li>
+          <li>Ông Khanh đã cam kết bảo đảm vấn đề bản quyền trước khi dự án bắt đầu.</li>
+          <li>Đề nghị tòa xem xét lại tư cách bị đơn.</li>
+        </ul>
+      </div>
+
+      <div class="party-card c">
+        <span class="party-tag">Người liên quan · Bên C</span>
+        <p class="party-name">Ông Lê Tuấn Khanh</p>
+        <ul>
+          <li>Thừa nhận là chủ sở hữu MV và kênh YouTube Noo Phước Thịnh, chịu trách nhiệm sản xuất và khai thác.</li>
+          <li>Giao việc bảo đảm bản quyền cho bà Đinh Hà Uyên Thư.</li>
+          <li>Lập luận: nếu có sử dụng bản ghi âm thì chỉ phát sinh nghĩa vụ trả thù lao, không phải hành vi xâm phạm.</li>
+          <li>Từ chối toàn bộ yêu cầu khởi kiện.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── QUYỀN BỊ XÂM PHẠM ── -->
+<section class="reveal">
+  <div class="container">
+    <p class="section-label">Phân tích pháp lý</p>
+    <h2>Quyền nào bị xâm phạm?</h2>
+    <p>Trong âm nhạc tồn tại hai lớp quyền độc lập, và cả hai đều bị xâm phạm trong vụ án này.</p>
+
+    <div class="rights-grid">
+      <div class="right-box">
+        <h3>A. Quyền tác giả đối với tác phẩm âm nhạc</h3>
+        <p>Phát sinh tự động theo Luật Sở hữu trí tuệ 2005 (sửa đổi 2009, 2019, 2022). Tác giả có quyền:</p>
+        <ul>
+          <li>Cho phép hoặc không cho phép người khác sử dụng tác phẩm</li>
+          <li>Bảo vệ sự toàn vẹn của tác phẩm</li>
+          <li>Khai thác thương mại tác phẩm</li>
+        </ul>
+        <p style="margin-top:.7rem; font-size:.9rem;">Tác phẩm <em>"The Way"</em> bị sử dụng trái phép, bị cắt xén, ảnh hưởng đến quyền khai thác thương mại độc quyền.</p>
+      </div>
+      <div class="right-box">
+        <h3>B. Quyền liên quan đối với bản ghi âm</h3>
+        <p>Theo Điều 30 Luật Sở hữu trí tuệ, nhà sản xuất bản ghi âm có độc quyền:</p>
+        <ul>
+          <li>Sao chép bản ghi âm</li>
+          <li>Phân phối, phát sóng</li>
+          <li>Truyền đạt bản ghi âm đến công chúng</li>
+        </ul>
+        <p style="margin-top:.7rem; font-size:.9rem;">Zack Hemsey vừa là tác giả, vừa là chủ sở hữu bản ghi âm — do đó phải xin phép cả hai lớp quyền.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LẬP LUẬN CÁC BÊN ── -->
+<section class="reveal">
+  <div class="container">
+    <p class="section-label">Tranh tụng</p>
+    <h2>Lập luận của các bên tại tòa</h2>
+
+    <div class="arg-block">
+      <p class="arg-who nguyen">Lập luận — Nguyên đơn Zack Hemsey</p>
+      <ul>
+        <li>MV sử dụng trái phép bản ghi âm <em>"The Way"</em>, xâm phạm quyền tác giả và quyền liên quan.</li>
+        <li>Gây ảnh hưởng đến quyền khai thác thương mại độc quyền của nguyên đơn.</li>
+        <li>Noo Phước Thịnh xuất hiện trung tâm; MV đăng trên kênh mang tên anh; mô tả ghi "Bản quyền thuộc về Nguyễn Phước Thịnh" — đủ căn cứ xác định anh là chủ thể vi phạm.</li>
+      </ul>
+    </div>
+
+    <div class="arg-block">
+      <p class="arg-who bi">Lập luận — Bị đơn Noo Phước Thịnh</p>
+      <ul>
+        <li>Chỉ tham gia dự án với vai trò ca sĩ và diễn viên theo hợp đồng.</li>
+        <li>Không sở hữu MV, không kiểm soát việc sử dụng bản ghi âm, không trực tiếp khai thác sản phẩm.</li>
+        <li>Hợp đồng ký ngày 25/6/2016 giữa ông Lê Tuấn Khanh và Công ty TNHH Âm nhạc Tinh Tế xác định ông Khanh là chủ sở hữu kênh YouTube và MV.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── PHÁN QUYẾT ── -->
+<div class="verdict-banner reveal">
+  <div class="container">
+    <div class="verdict-icon">⚖️</div>
+    <div class="verdict-text">
+      <h2>Kết quả xét xử – TAND TP.HCM</h2>
+      <p>Tòa xác nhận <strong>có tồn tại hành vi sử dụng trái phép</strong> bản ghi âm <em>"The Way"</em>, nhưng nguyên đơn đã xác định sai chủ thể chịu trách nhiệm.</p>
+      <ul>
+        <li>Ông Lê Tuấn Khanh là nhà sản xuất, chủ sở hữu MV, người trực tiếp quản lý và khai thác — bên chịu trách nhiệm đối với nội dung sản phẩm.</li>
+        <li>Noo Phước Thịnh chỉ là người biểu diễn; không đủ căn cứ chứng minh anh là chủ sở hữu hoặc người sử dụng bản ghi âm.</li>
+        <li><strong>Tuyên:</strong> Noo Phước Thịnh không xâm phạm quyền tác giả và quyền liên quan.</li>
+        <li>Nếu muốn tiếp tục, Zack Hemsey có thể khởi kiện ông Lê Tuấn Khanh bằng vụ án khác.</li>
+      </ul>
+      <p style="margin-top:1rem; font-size:.9rem; color:rgba(255,255,255,.6);">Sau phiên sơ thẩm, Zack Hemsey kháng cáo và vụ án đang được xem xét ở cấp phúc thẩm (tính đến tháng 6/2026).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── ĐIỂM PHÁP LÝ QUAN TRỌNG ── -->
+<section class="reveal">
+  <div class="container">
+    <p class="section-label">Điểm pháp lý cốt lõi</p>
+    <h2>Ai chịu trách nhiệm pháp lý?</h2>
+
+    <div class="qa-block">
+      <p class="qa-question">Trong pháp luật SHTT, xuất hiện trong sản phẩm vi phạm có đủ để phát sinh trách nhiệm pháp lý không?</p>
+      <p><strong>Không.</strong> Cần xem xét vai trò thực tế, quyền kiểm soát và hành vi của chủ thể đối với việc khai thác tác phẩm hoặc bản ghi âm.</p>
+      <p><strong>Trách nhiệm trực tiếp</strong> phát sinh khi có một hoặc nhiều dấu hiệu:</p>
+      <ul>
+        <li>Trực tiếp sao chép hoặc sử dụng tác phẩm, bản ghi âm</li>
+        <li>Quyết định việc đưa tác phẩm vào sản phẩm thương mại</li>
+        <li>Là chủ sở hữu hoặc người quản lý sản phẩm vi phạm</li>
+        <li>Trực tiếp khai thác lợi ích kinh tế từ hành vi sử dụng trái phép</li>
+      </ul>
+      <p style="margin-top:.7rem;"><strong>Trách nhiệm gián tiếp</strong> phát sinh khi tổ chức hoặc chỉ đạo, có quyền kiểm soát, biết nhưng cho phép tiếp tục, hoặc hưởng lợi từ hành vi vi phạm mà không ngăn chặn.</p>
+    </div>
+
+    <div class="qa-block">
+      <p class="qa-question">Zack Hemsey có cơ sở khi kiện Noo Phước Thịnh ban đầu không?</p>
+      <p>Có cơ sở thực tế, dựa trên các dấu hiệu khách quan: Noo là gương mặt trung tâm MV; kênh YouTube mang tên anh; mô tả ghi "Copyright by Nguyễn Phước Thịnh"; toàn bộ hoạt động quảng bá gắn với thương hiệu cá nhân của ca sĩ.</p>
+      <p>Tuy nhiên, <strong>cơ sở thực tế không đồng nghĩa với căn cứ pháp lý đầy đủ</strong>. Sau khi xem xét hợp đồng và chứng cứ, Tòa kết luận Noo chỉ là người biểu diễn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BÀI HỌC ── -->
+<section class="reveal">
+  <div class="container">
+    <p class="section-label" id="bai-hoc">Bài học pháp lý</p>
+    <h2>Kết luận &amp; Bài học rút ra</h2>
+    <p>Vụ kiện là ví dụ điển hình cho các tranh chấp bản quyền âm nhạc trong thời đại số: <em>trách nhiệm pháp lý không thuộc về người biểu diễn mà thuộc về chủ thể kiểm soát và khai thác sản phẩm.</em></p>
+
+    <div class="lessons-list">
+      <div class="lesson-item">
+        <span class="lesson-num">01</span>
+        <div class="lesson-body">
+          <h3>Xác định đúng chủ thể chịu trách nhiệm</h3>
+          <p>Nghệ sĩ xuất hiện không có nghĩa là người chịu trách nhiệm. Trách nhiệm thường thuộc về nhà sản xuất, đơn vị phát hành, chủ sở hữu nội dung, hoặc người khai thác thương mại.</p>
+        </div>
+      </div>
+      <div class="lesson-item">
+        <span class="lesson-num">02</span>
+        <div class="lesson-body">
+          <h3>Hợp đồng là yếu tố then chốt</h3>
+          <p>Cần quy định rõ: ai sở hữu sản phẩm, ai chịu trách nhiệm bản quyền, ai thực hiện việc xin phép, và nghĩa vụ bồi thường nếu phát sinh tranh chấp. Không phân định rõ từ đầu, rủi ro pháp lý sẽ xuất hiện khi sản phẩm được thương mại hóa.</p>
+        </div>
+      </div>
+      <div class="lesson-item">
+        <span class="lesson-num">03</span>
+        <div class="lesson-body">
+          <h3>Tranh chấp bản quyền ngày càng xuyên biên giới</h3>
+          <p>Một bản ghi âm có thể được khai thác toàn cầu. Nghệ sĩ, nhà sản xuất và doanh nghiệp âm nhạc cần hiểu rõ quy định bản quyền quốc tế trước khi phát hành sản phẩm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 5 BIỆN PHÁP NGHỆ SĨ ── -->
+<section class="reveal" style="background:#fff; border-bottom:none;">
+  <div class="container">
+    <p class="section-label">Khuyến nghị thực tiễn</p>
+    <h2>Nghệ sĩ nên làm gì để tránh trở thành "bia đỡ đạn"?</h2>
+    <p>Khi thương hiệu cá nhân được dùng để quảng bá sản phẩm nhưng quyền sở hữu lại thuộc về công ty hoặc nhà đầu tư, nghệ sĩ rất dễ bị kiện đầu tiên. Năm biện pháp cần thực hiện:</p>
+
+    <div class="measures-grid">
+      <div class="measure-card">
+        <h3>1. Quy định rõ trong hợp đồng</h3>
+        <ul>
+          <li>Ai là chủ sở hữu MV</li>
+          <li>Ai chịu trách nhiệm xin phép sử dụng âm nhạc, hình ảnh</li>
+          <li>Ai bồi thường nếu phát sinh tranh chấp</li>
+        </ul>
+      </div>
+      <div class="measure-card">
+        <h3>2. Minh bạch thông tin sở hữu trên các nền tảng số</h3>
+        <p>Kênh YouTube do công ty quản lý phải ghi rõ đơn vị sản xuất, chủ sở hữu bản quyền, đơn vị phát hành và thông tin liên hệ.</p>
+      </div>
+      <div class="measure-card">
+        <h3>3. Nghệ sĩ có quyền kiểm tra hồ sơ bản quyền</h3>
+        <p>Trước khi phát hành, yêu cầu ekip cung cấp giấy phép sử dụng nhạc và xác nhận quyền sử dụng hình ảnh, bản ghi âm (<em>legal due diligence</em>).</p>
+      </div>
+      <div class="measure-card">
+        <h3>4. Thiết lập cơ chế phân chia trách nhiệm (Indemnity)</h3>
+        <p>Bổ sung điều khoản: nếu tranh chấp phát sinh do lỗi của nhà sản xuất hoặc đơn vị phát hành thì các bên đó phải chịu trách nhiệm bảo vệ nghệ sĩ trước khiếu kiện từ bên thứ ba.</p>
+      </div>
+      <div class="measure-card">
+        <h3>5. Xây dựng bộ phận pháp lý hoặc cố vấn pháp lý</h3>
+        <p>Khi phát hành trên YouTube, Spotify hoặc các nền tảng quốc tế, nghệ sĩ chịu sự điều chỉnh của cả pháp luật Việt Nam lẫn quốc tế — cần luật sư kiểm tra trước khi phát hành.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── NGUỒN TRÍCH DẪN ── -->
+<section class="reveal sources-section" id="nguon-trich-dan">
+  <div class="container">
+    <p class="section-label">Nguồn trích dẫn</p>
+    <h2>Tài liệu tham khảo</h2>
+
+    <div class="sources-grid">
+      <div class="source-box">
+        <h3>Tài liệu theo quy định của pháp luật</h3>
+        <ol>
+          <li>
+            <a href="https://chinhphu.vn/default.aspx?pageid=27160&docid=30015" target="_blank" rel="noopener">
+              Luật Sở hữu trí tuệ
+            </a>
+          </li>
+          <li>
+            <a href="https://thuvienphapluat.vn/van-ban/So-huu-tri-tue/Cong-uoc-Berne-bao-ho-tac-pham-van-hoc-nghe-thuat-60106.aspx" target="_blank" rel="noopener">
+              Công ước Berne về bảo hộ tác phẩm văn học và nghệ thuật
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="source-box">
+        <h3>Nguồn thông tin vụ án</h3>
+        <ol>
+          <li>
+            <a href="https://vnexpress.net/nhac-si-nguoi-my-thua-kien-noo-phuoc-thinh-5011622.html" target="_blank" rel="noopener">
+              Báo chí Việt Nam về vụ kiện giữa Zack Hemsey và Noo Phước Thịnh
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/phuocthinh.noo/posts/noo-ph%C6%B0%E1%BB%9Bc-th%E1%BB%8Bnh-ch%C3%ADnh-th%E1%BB%A9c-th%E1%BA%AFng-ki%E1%BB%87n-v%E1%BB%A5-tranh-ch%E1%BA%A5p-quy%E1%BB%81n-s%E1%BB%9F-h%E1%BB%AFu-tr%C3%AD-tu%E1%BB%87-%C4%91%E1%BA%A1i-di%E1%BB%87/1465179911641509/" target="_blank" rel="noopener">
+              Nguồn thông tin từ người có liên quan
+            </a>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Tài liệu phân tích pháp lý &nbsp;·&nbsp; Zack Hemsey vs. Noo Phước Thịnh &nbsp;·&nbsp; Có kèm nguồn trích dẫn</p>
+</footer>
+
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach((item) => observer.observe(item));
+</script>
+
+
+<script>
+  function fitSafeTitle(){
+    const title = document.querySelector('.safe-title');
+    if(!title) return;
+    title.style.fontSize = '';
+    const maxSize = parseFloat(getComputedStyle(title).fontSize);
+    let size = maxSize;
+    const minSize = window.innerWidth < 560 ? 30 : 42;
+    while(title.scrollWidth > title.clientWidth && size > minSize){
+      size -= 1;
+      title.style.fontSize = size + 'px';
+    }
+  }
+  window.addEventListener('load', fitSafeTitle);
+  window.addEventListener('resize', fitSafeTitle);
+</script>
+
+</body>
+</html>
